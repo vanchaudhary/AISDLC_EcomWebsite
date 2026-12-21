@@ -8,6 +8,7 @@ export const products = [
 ];
 
 export const MAX_QUANTITY = 20;
+export const PROMO_CODE = 'FIELD10';
 export const money = cents => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(cents / 100);
 
 export function updateCart(cart, id, quantity) {
@@ -28,9 +29,20 @@ export function parseCart(raw) {
   return Object.entries(value).reduce((cart, [id, quantity]) => updateCart(cart, id, quantity), {});
 }
 
-export function totals(cart) {
+export function evaluatePromo(code, subtotal) {
+  if (code.trim().toUpperCase() !== PROMO_CODE) {
+    return { discount: 0, error: 'Enter a valid promo code.' };
+  }
+  if (subtotal <= 5000) {
+    return { discount: 0, error: `Your subtotal must be more than $50 to use ${PROMO_CODE}.` };
+  }
+  return { discount: Math.round(subtotal / 10), error: '' };
+}
+
+export function totals(cart, promoCode = '') {
   const subtotal = products.reduce((sum, product) => sum + product.price * (cart[product.id] || 0), 0);
   const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
   const shipping = subtotal === 0 || subtotal >= 10000 ? 0 : 800;
-  return { subtotal, shipping, total: subtotal + shipping, count };
+  const discount = promoCode ? evaluatePromo(promoCode, subtotal).discount : 0;
+  return { subtotal, discount, shipping, total: subtotal - discount + shipping, count };
 }

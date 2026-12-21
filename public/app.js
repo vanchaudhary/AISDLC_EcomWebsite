@@ -1,9 +1,10 @@
-import { products, MAX_QUANTITY, money, updateCart, parseCart, totals } from './store.mjs';
+import { products, MAX_QUANTITY, PROMO_CODE, money, updateCart, parseCart, evaluatePromo, totals } from './store.mjs';
 import { art } from './art.mjs';
 
 const $ = selector => document.querySelector(selector);
 const storageKey = 'form-field-bag-v1';
 let cart = {};
+let promoCode = '';
 let category = 'All';
 let toastTimer;
 
@@ -62,8 +63,22 @@ function setCategory(next) {
   renderProducts();
 }
 
+function setPromoMessage(message, isError = false) {
+  $('#promo-message').textContent = message;
+  $('#promo-message').classList.toggle('is-error', isError);
+  $('#promo-code').setAttribute('aria-invalid', String(isError));
+}
+
 function renderCart() {
-  const summary = totals(cart);
+  const summary = totals(cart, promoCode);
+  if (summary.count === 0) {
+    promoCode = '';
+    $('#promo-form').reset();
+    setPromoMessage('');
+  } else if (promoCode) {
+    const { error } = evaluatePromo(promoCode, summary.subtotal);
+    setPromoMessage(error || `${PROMO_CODE} applied: 10% off your subtotal.`, Boolean(error));
+  }
   $('#bag-count').textContent = summary.count;
   $('#open-cart').setAttribute('aria-label', `Open shopping bag, ${summary.count} items`);
   $('#cart-summary').hidden = summary.count === 0;
@@ -78,6 +93,8 @@ function renderCart() {
         <button class="remove-item" data-remove="${product.id}" aria-label="Remove ${product.name}">Remove</button>
       </article>`).join('');
   $('#subtotal').textContent = money(summary.subtotal);
+  $('#discount-row').hidden = summary.discount === 0;
+  $('#discount').textContent = `-${money(summary.discount)}`;
   $('#shipping').textContent = summary.shipping === 0 ? 'Free' : money(summary.shipping);
   $('#total').textContent = money(summary.total);
 }
@@ -98,6 +115,14 @@ document.querySelectorAll('[data-category]').forEach(button => button.addEventLi
 document.querySelectorAll('[data-nav-category]').forEach(link => link.addEventListener('click', () => setCategory(link.dataset.navCategory)));
 $('.nav-active').addEventListener('click', () => setCategory('All'));
 $('#sort').addEventListener('change', renderProducts);
+$('#promo-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const { error } = evaluatePromo($('#promo-code').value, totals(cart).subtotal);
+  promoCode = error ? '' : PROMO_CODE;
+  if (promoCode) $('#promo-code').value = promoCode;
+  setPromoMessage(error || `${PROMO_CODE} applied: 10% off your subtotal.`, Boolean(error));
+  renderCart();
+});
 $('#open-cart').addEventListener('click', () => $('#cart').showModal());
 $('#close-cart').addEventListener('click', () => $('#cart').close());
 $('#cart').addEventListener('click', event => {
