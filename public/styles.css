@@ -2,12 +2,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 Arial,Helvetica,sans-serif}
-button,select{font:inherit;color:inherit}
-button,a,select{-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button,a,select,input{-webkit-tap-highlight-color:transparent}
 button,a{touch-action:manipulation}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #a34f2c;outline-offset:5px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a34f2c;outline-offset:5px}
 svg{display:block;width:100%;height:auto}
 .wrap{width:min(1280px,calc(100% - 112px));margin-inline:auto}
 .announcement{padding:10px 24px;text-align:center;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.08em}
@@ -99,7 +99,13 @@ body:has(dialog[open]){overflow:hidden}
 .empty-cart{padding:60px 10px;text-align:center}
 .empty-cart p{color:var(--muted)}
 .summary-row{display:flex;justify-content:space-between;margin:13px 0;font-size:13px}
+.summary-row[hidden]{display:none}
 #cart-summary{margin-top:25px}
+#promo-form label{display:block;font-size:12px;margin-bottom:6px}
+.promo-controls{display:flex;gap:8px}
+.promo-controls input{min-width:0;flex:1;border:1px solid var(--line);background:var(--paper);padding:10px}
+#promo-message{font-size:12px;margin:8px 0 18px}
+#promo-message.is-error{color:#943b24}
 .total{border-top:1px solid var(--line);padding-top:15px;font-size:17px}
 .cart-note{font-size:10px;color:var(--muted);margin:18px 0}
 .checkout{width:100%}

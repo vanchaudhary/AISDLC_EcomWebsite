@@ -6,6 +6,14 @@ A one-page lifestyle storefront demo, built with HTML, CSS, and vanilla JavaScri
 
 **Demo only:** no backend, inventory, customer accounts, real payments, or personal data collection. Prices are USD. Simulated shipping is $8, free at $100. Product color dots are decorative, not variant selectors. Bags are saved only in the browser; maximum 20 of each product.
 
+## Demo promo code
+
+In a nonempty shopping bag, enter `FIELD10` and select **Apply** (or press Enter) for 10% off a subtotal **greater than $50**. Letter case and surrounding spaces are ignored. Invalid codes and subtotals of $50 or less show an inline message without a discount. Reapplying does not stack discounts.
+
+The discount is rounded to the nearest cent and totals update immediately when quantities change. Shipping still uses the original, pre-discount subtotal: $8 below $100 and free at $100 or above. A successfully applied code remains selected during this page visit, temporarily loses its discount if the bag becomes ineligible, and is cleared when the bag empties or a demo order is placed. Reloading retains the bag but not the promo code.
+
+`FIELD10` spelling and case-insensitive matching follow the provisional meeting notes for US-01 and still need business confirmation. This is a client-side demo, not production promotion enforcement.
+
 ## Run locally
 
 Requires Node.js 24+; no npm dependencies or installation needed.
