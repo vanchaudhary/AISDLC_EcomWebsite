@@ -1,0 +1,101 @@
+name: Test and deploy storefront
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storefront-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test cart behavior
+        run: npm test
+      - name: Build and verify container
+        run: |
+          set -euo pipefail
+          printf '%s' "$GITHUB_SHA" > public/version.txt
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "storefront:$GITHUB_SHA" .
+          docker run -d --name storefront-test -p 8080:8080 "storefront:$GITHUB_SHA"
+          trap 'docker logs storefront-test; docker rm -f storefront-test' EXIT
+          curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/health
+          curl --fail http://localhost:8080/ | grep -q 'Form &amp;\|Form & Field'
+          curl --fail -I http://localhost:8080/store.mjs | grep -qi 'content-type: text/javascript'
+          curl --fail http://localhost:8080/version.txt | grep -q "$GITHUB_SHA"
+          docker save "storefront:$GITHUB_SHA" -o "$RUNNER_TEMP/storefront.tar"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: storefront-image
+          path: ${{ runner.temp }}/storefront.tar
+          retention-days: 1
+
+  deploy-demo:
+    if: github.event_name != 'pull_request'
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: demo
+      url: ${{ steps.deploy.outputs.url }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ACR_NAME: ${{ vars.ACR_NAME }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      CONTAINER_APP_NAME: ${{ vars.AZURE_CONTAINER_APP_NAME }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: storefront-image
+          path: ${{ runner.temp }}
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Push image to ACR
+        run: |
+          set -euo pipefail
+          docker load -i "$RUNNER_TEMP/storefront.tar"
+          az acr login --name "$ACR_NAME"
+          registry=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
+          image="$registry/storefront:$GITHUB_SHA"
+          docker tag "storefront:$GITHUB_SHA" "$image"
+          docker push "$image"
+          echo "STOREFRONT_IMAGE=$image" >> "$GITHUB_ENV"
+          echo "ACR_SERVER=$registry" >> "$GITHUB_ENV"
+      - name: Deploy and verify live revision
+        id: deploy
+        run: |
+          set -euo pipefail
+          az containerapp update --resource-group "$RESOURCE_GROUP" --name "$CONTAINER_APP_NAME" \
+            --image "$STOREFRONT_IMAGE" --revision-suffix "git-${GITHUB_SHA:0:12}" --output none
+          host=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name "$CONTAINER_APP_NAME" --query properties.configuration.ingress.fqdn -o tsv)
+          echo "url=https://$host" >> "$GITHUB_OUTPUT"
+          for attempt in $(seq 1 36); do
+            revision=$(curl --silent --show-error --max-time 15 "https://$host/version.txt" || true)
+            if [ "$revision" = "$GITHUB_SHA" ]; then
+              curl --fail --max-time 30 "https://$host/health"
+              echo "### Storefront deployed" >> "$GITHUB_STEP_SUMMARY"
+              echo "https://$host" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Waiting for revision $GITHUB_SHA (attempt $attempt/36)"
+            sleep 10
+          done
+          echo "::error::The deployed site did not serve the expected revision."
+          exit 1

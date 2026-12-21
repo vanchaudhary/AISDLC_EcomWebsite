@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b32">
+  <meta name="description" content="Form & Field: thoughtfully designed essentials for your everyday. An interactive demo storefront.">
+  <title>Form & Field | Everyday, considered.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#collection">Skip to collection</a>
+  <div class="announcement">A little less ordinary. A little more you. <span>Free demo shipping on orders $100+</span></div>
+  <header class="header wrap">
+    <a class="wordmark" href="#" aria-label="Form and Field home">form<span>&</span>field<i></i></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-active" href="#collection">Shop all</a>
+      <a href="#collection" data-nav-category="Living">Living</a>
+      <a href="#collection" data-nav-category="Everyday">Everyday</a>
+      <a href="#our-story">Our story</a>
+    </nav>
+    <button class="bag-button" id="open-cart" aria-label="Open shopping bag, 0 items">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+      <span class="bag-label">Bag</span><span id="bag-count">0</span>
+    </button>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="small-line"></span> THE EVERYDAY COLLECTION / 01</p>
+        <h1 id="hero-title">Good things.<br>For <em>every day.</em></h1>
+        <p class="hero-description">Thoughtful objects. Quiet details. Discover well-made essentials that make the everyday feel a little extraordinary.</p>
+        <a class="button button-dark" href="#collection">Explore the collection <span aria-hidden="true">&#8599;</span></a>
+        <div class="hero-note"><span class="note-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Made for slower, better living.</span></div>
+      </div>
+      <div class="hero-scene" role="img" aria-label="Illustration of a sculptural terracotta vase with olive branches, a table lamp and stacked books on a sage green plinth">
+        <div class="scene-label">THE ART OF<br>LESS, BUT BETTER.</div>
+        <svg viewBox="0 0 640 580" aria-hidden="true">
+          <defs>
+            <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#dfdfcf"/><stop offset="1" stop-color="#bdc4ad"/></linearGradient>
+            <linearGradient id="plinth" x2="1" y2=".3"><stop stop-color="#7d8c6b"/><stop offset="1" stop-color="#a0ab89"/></linearGradient>
+            <linearGradient id="vase" x2="1" y2=".2"><stop stop-color="#b35e3c"/><stop offset=".5" stop-color="#d9946e"/><stop offset="1" stop-color="#a6593d"/></linearGradient>
+            <linearGradient id="shade" x2="1" y2=".3"><stop stop-color="#ede7cb"/><stop offset=".5" stop-color="#fff5d8"/><stop offset="1" stop-color="#d6c9a6"/></linearGradient>
+            <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <path fill="url(#wall)" d="M0 0h640v580H0z"/>
+          <path d="M460 0 140 580H0V0Z" fill="#fff" opacity=".14"/>
+          <ellipse cx="355" cy="493" rx="236" ry="25" fill="#324032" opacity=".18" filter="url(#shadow)"/>
+          <path d="m75 414 390-32 160 71-381 46Z" fill="#b3bb9d"/>
+          <path d="m75 414 169 85v81H75Z" fill="#778466"/>
+          <path d="m244 499 381-46v127H244Z" fill="url(#plinth)"/>
+          <path d="m360 416 151-12 42 17-149 14Z" fill="#e7dfc8"/><path d="m404 435 149-14v17l-149 15Z" fill="#ede7d7"/><path d="m360 416 44 19v18l-44-20Z" fill="#c6bba3"/>
+          <path d="m370 398 142-10 34 15-142 13Z" fill="#53634d"/><path d="m404 416 142-13v13l-142 14Z" fill="#b6ba9b"/>
+          <path d="M443 352h11v48h-11Z" fill="#b5a17b"/><ellipse cx="448" cy="397" rx="41" ry="8" fill="#c4b38c"/>
+          <path d="M391 264q57-40 114 0l24 83q-82 23-162 0Z" fill="url(#shade)"/>
+          <ellipse cx="448" cy="347" rx="81" ry="12" fill="#b4a47b"/><ellipse cx="448" cy="344" rx="77" ry="10" fill="#f3e7c4"/>
+          <path d="M224 227q7-79 62-147M247 198q-41-57-57-83M259 168q46-14 66-45M233 243q-48-36-72-40" fill="none" stroke="#5b6545" stroke-width="4"/>
+          <g fill="#69794f">
+            <ellipse cx="276" cy="94" rx="8" ry="27" transform="rotate(32 276 94)"/><ellipse cx="265" cy="124" rx="9" ry="25" transform="rotate(-35 265 124)"/>
+            <ellipse cx="245" cy="151" rx="8" ry="25" transform="rotate(-25 245 151)"/><ellipse cx="290" cy="153" rx="9" ry="26" transform="rotate(60 290 153)"/>
+            <ellipse cx="313" cy="131" rx="7" ry="21" transform="rotate(35 313 131)"/><ellipse cx="202" cy="131" rx="9" ry="26" transform="rotate(-32 202 131)"/>
+            <ellipse cx="212" cy="163" rx="9" ry="24" transform="rotate(-55 212 163)"/><ellipse cx="182" cy="208" rx="8" ry="25" transform="rotate(-68 182 208)"/>
+            <ellipse cx="212" cy="223" rx="8" ry="24" transform="rotate(48 212 223)"/>
+          </g>
+          <ellipse cx="250" cy="437" rx="77" ry="13" fill="#3a3926" opacity=".15"/>
+          <path d="M223 250h55l-5 51q-1 16 26 45c41 51 18 98-50 98s-89-47-48-98q27-29 27-45Z" fill="url(#vase)"/>
+          <ellipse cx="250" cy="250" rx="28" ry="6" fill="#a45b3e"/><ellipse cx="250" cy="250" rx="19" ry="3" fill="#74452f"/>
+          <path d="M212 361q-20 41 4 59" stroke="#e6ac85" stroke-width="6" opacity=".35" fill="none"/>
+        </svg>
+        <div class="scene-caption"><span>Objects with intention.</span><span>EST. 2026 &#8599;</span></div>
+        <span class="scene-sticker">less, but<br><em>better.</em></span>
+      </div>
+    </section>
+    <div class="values-strip wrap"><span>Thoughtfully designed</span><b aria-hidden="true">+</b><span>Made to be kept</span><b aria-hidden="true">+</b><span>Everyday essentials</span><b aria-hidden="true">+</b><span>A more considered life</span></div>
+    <section class="collection wrap" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEW EVERYDAY</p><h2 id="collection-title">The good stuff.</h2></div><p>Simple by design.<br>Anything but ordinary.</p></div>
+      <div class="collection-toolbar">
+        <div class="filters" role="group" aria-label="Filter products by category">
+          <button class="filter active" data-category="All" aria-pressed="true">All objects</button>
+          <button class="filter" data-category="Living" aria-pressed="false">Living</button>
+          <button class="filter" data-category="Everyday" aria-pressed="false">Everyday</button>
+          <button class="filter" data-category="Tech" aria-pressed="false">Tech</button>
+        </div>
+        <label class="sort-label">Sort by <select id="sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label>
+      </div>
+      <div class="product-grid" id="products"></div>
+      <p class="collection-footnote">Fewer things. Better things. <span id="product-count">6 considered essentials.</span></p>
+    </section>
+    <section class="story wrap" id="our-story" aria-labelledby="story-title">
+      <div class="story-mark" aria-hidden="true">&#10035;</div>
+      <div><p class="eyebrow">OUR POINT OF VIEW</p><h2 id="story-title">Less noise.<br><em>More meaning.</em></h2></div>
+      <div class="story-copy"><p>We believe the things you surround yourself with should earn their place. Useful, beautiful, and just right for the way you live.</p><p>Not more stuff. Just the good stuff.</p><a href="#collection">Find your everyday essential <span aria-hidden="true">&#8599;</span></a></div>
+    </section>
+  </main>
+  <footer class="footer wrap"><a class="wordmark" href="#">form<span>&</span>field<i></i></a><p>A small collection. A better everyday.</p><span>Demo store &middot; No real purchases</span><a href="#hero-title">Back to top &#8593;</a></footer>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-header"><div><p class="eyebrow">YOUR EVERYDAY ESSENTIALS</p><h2 id="cart-title">Shopping bag</h2></div><button class="icon-button" id="close-cart" aria-label="Close shopping bag">&#10005;</button></div>
+    <div id="cart-items"></div>
+    <div id="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><strong id="subtotal"></strong></div>
+      <div class="summary-row"><span>Demo shipping</span><span id="shipping"></span></div>
+      <div class="summary-row total"><span>Total</span><strong id="total"></strong></div>
+      <p class="cart-note">USD &middot; Demo pricing, no taxes calculated.<br>No payment or personal information is collected.</p>
+      <button class="button button-dark checkout" id="checkout">Place demo order <span aria-hidden="true">&#8599;</span></button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Please enable JavaScript to browse products and use the demo shopping bag.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,21 @@
+const drawings = {
+  vase: `<ellipse cx="160" cy="247" rx="65" ry="10" fill="#000" opacity=".07"/><path d="M138 62h44l-4 49q0 17 24 43c39 49 19 91-42 91s-81-42-42-91q24-26 24-43Z" fill="url(#finish)"/><ellipse cx="160" cy="62" rx="22" ry="5" fill="#9d6044"/><ellipse cx="160" cy="62" rx="15" ry="2.5" fill="#71472f"/><path d="M127 166q-19 35 1 54" fill="none" stroke="#efbd93" stroke-width="5" opacity=".45"/>`,
+  headphones: `<ellipse cx="160" cy="248" rx="78" ry="8" fill="#000" opacity=".07"/><path d="M86 168v-46a74 74 0 0 1 148 0v46" fill="none" stroke="#34473c" stroke-width="22"/><path d="M88 115a73 73 0 0 1 144 0" fill="none" stroke="#71806b" stroke-width="10"/><path d="M85 148v55M235 148v55" stroke="#b4b8aa" stroke-width="10"/><rect x="69" y="148" width="48" height="88" rx="23" fill="url(#finish)" transform="rotate(-9 93 192)"/><rect x="203" y="148" width="48" height="88" rx="23" fill="url(#finish)" transform="rotate(9 227 192)"/><rect x="97" y="155" width="22" height="75" rx="11" fill="#293e34" transform="rotate(-9 108 192)"/><rect x="201" y="155" width="22" height="75" rx="11" fill="#293e34" transform="rotate(9 212 192)"/>`,
+  bag: `<ellipse cx="160" cy="249" rx="82" ry="9" fill="#000" opacity=".06"/><path d="M119 110V83q0-44 32-44t32 44v27M138 110V84q0-42 31-42t31 42v26" fill="none" stroke="#bbac88" stroke-width="11"/><path d="M93 101h134l15 139q-82 19-164 0Z" fill="url(#finish)"/><path d="m93 101 12 135-27 4M227 101l-12 135 27 4" fill="none" stroke="#b9ac8e" stroke-width="2"/><path d="M111 107h98M95 231q64 12 130 0" fill="none" stroke="#b9ac8e" stroke-dasharray="3 3"/><text x="160" y="170" text-anchor="middle" fill="#6f745e" font-family="Georgia,serif" font-size="19">form &amp; field</text><text x="160" y="188" text-anchor="middle" fill="#83856e" font-family="Arial,sans-serif" font-size="6" letter-spacing="3">LESS, BUT BETTER.</text>`,
+  lamp: `<ellipse cx="160" cy="250" rx="74" ry="9" fill="#000" opacity=".07"/><path d="M148 152h24v76h-24Z" fill="url(#finish)"/><path d="M112 237q48-25 96 0v7h-96Z" fill="#c2ad86"/><ellipse cx="160" cy="244" rx="48" ry="5" fill="#ad9775"/><path d="M109 65q51-25 102 0l36 97q-87 25-174 0Z" fill="url(#finish)"/><ellipse cx="160" cy="162" rx="87" ry="13" fill="#b4a17c"/><ellipse cx="160" cy="158" rx="83" ry="10" fill="#efe3c4"/><path d="m125 66-18 83m37-87-6 89m37-89 6 89m17-85 18 83" stroke="#f6ecd1" opacity=".35" stroke-width="2"/>`,
+  bottle: `<ellipse cx="160" cy="250" rx="47" ry="8" fill="#000" opacity=".07"/><rect x="136" y="40" width="48" height="31" rx="8" fill="#606f57"/><path d="M137 69q0 17-12 27l-5 13v120q0 16 40 16t40-16V109l-5-13q-12-10-12-27Z" fill="url(#finish)"/><path d="M127 110v112" stroke="#d6e0c3" opacity=".3" stroke-width="5"/><path d="M136 57h48" stroke="#859077" stroke-width="2"/><text x="160" y="180" text-anchor="middle" fill="#4b5e43" font-family="Georgia,serif" font-size="15">f&amp;f</text><path d="M143 193h34" stroke="#6c7d60"/>`,
+  chair: `<ellipse cx="160" cy="252" rx="97" ry="10" fill="#000" opacity=".07"/><path d="m97 164-12 85m125-88 22 88M93 195l124-2M101 130l-4-76m112 79 15-79" fill="none" stroke="#a8865e" stroke-width="10" stroke-linecap="round"/><path d="M98 68q65-21 124 0l-11 88H105Z" fill="url(#finish)"/><path d="M95 155q60-20 116-5l20 36q-74 23-147 3Z" fill="#b9a98b"/><path d="m100 152 108-3 15 28q-72 18-132 5Z" fill="url(#finish)"/><path d="m77 132 34 9m89-3 41-15" stroke="#a8865e" stroke-width="9" stroke-linecap="round"/><path d="m80 133 5 54m150-61-4 61" stroke="#9e7d56" stroke-width="7"/><path d="M110 77q48-14 98 0" fill="none" stroke="#f0e5ce" opacity=".45" stroke-width="3"/>`
+};
+const finishes = {
+  vase: ['#a76645', '#dba17b', '#b47552'],
+  headphones: ['#405347', '#73806d', '#405347'],
+  bag: ['#c5b794', '#e8dec3', '#cebf9e'],
+  lamp: ['#c2af8c', '#e8d8b7', '#cab693'],
+  bottle: ['#819276', '#adba9b', '#879778'],
+  chair: ['#c7b694', '#e4d8bd', '#caba9a']
+};
+export function art(id, prefix = 'product') {
+  const key = `${prefix}-${id}`;
+  const colors = finishes[id];
+  return `<svg viewBox="0 0 320 290" aria-hidden="true"><defs><linearGradient id="${key}" x2="1" y2=".2">${colors.map((color, i) => `<stop offset="${i / 2}" stop-color="${color}"/>`).join('')}</linearGradient></defs>${drawings[id].replaceAll('url(#finish)', `url(#${key})`)}</svg>`;
+}
