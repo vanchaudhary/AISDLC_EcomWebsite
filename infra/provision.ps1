@@ -23,6 +23,11 @@ function Invoke-Gh {
 
 Invoke-Az account set --subscription $SubscriptionId
 $tenant = Invoke-Az account show --query tenantId -o tsv
+$oidc = Invoke-Gh api "repos/$Repository/actions/oidc/customization/sub" | ConvertFrom-Json
+if (-not $oidc.use_default) {
+    throw 'This repository has a custom OIDC subject template. Review its claims before provisioning trust.'
+}
+$subjectPrefix = if ($oidc.sub_claim_prefix) { $oidc.sub_claim_prefix } else { "repo:$Repository" }
 $registry = "acrformfield$Suffix"
 $containerApp = "app-formfield-$Suffix"
 $environment = "env-formfield-$Suffix"
@@ -44,7 +49,7 @@ Invoke-Az containerapp registry set --resource-group $ResourceGroup --name $cont
 
 Invoke-Az identity create --resource-group $IdentityResourceGroup --name $identityName --location $Location --output none
 $identity = Invoke-Az identity show --resource-group $IdentityResourceGroup --name $identityName --output json | ConvertFrom-Json
-Invoke-Az identity federated-credential create --resource-group $IdentityResourceGroup --identity-name $identityName --name github-demo --issuer https://token.actions.githubusercontent.com --subject "repo:${Repository}:environment:demo" --audiences api://AzureADTokenExchange --output none
+Invoke-Az identity federated-credential create --resource-group $IdentityResourceGroup --identity-name $identityName --name github-demo --issuer https://token.actions.githubusercontent.com --subject "${subjectPrefix}:environment:demo" --audiences api://AzureADTokenExchange --output none
 Invoke-Az role assignment create --assignee-object-id $identity.principalId --assignee-principal-type ServicePrincipal --role AcrPush --scope $acr.id --output none
 Invoke-Az role assignment create --assignee-object-id $identity.principalId --assignee-principal-type ServicePrincipal --role 'Container Apps Contributor' --scope $app.id --output none
 Invoke-Az role assignment create --assignee-object-id $identity.principalId --assignee-principal-type ServicePrincipal --role Reader --scope $containerEnvironment.id --output none
