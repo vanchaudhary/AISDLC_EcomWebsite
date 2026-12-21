@@ -21,7 +21,7 @@ Open http://127.0.0.1:3000. Run cart tests with `npm test`.
 - **ACR Basic** stores container images; admin credentials are disabled.
 - **Azure Container Apps Consumption** runs the unprivileged Nginx container on port 8080 with 0.25 vCPU, 0.5 GiB RAM, zero minimum replicas, and one maximum replica.
 - The app uses a dedicated user-assigned identity with `AcrPull`.
-- GitHub Actions uses a separate user-assigned identity with environment-scoped OIDC, `AcrPush` on the registry, `Container Apps Contributor` on this app only, and `Reader` on its hosting environment.
+- GitHub Actions uses a separate user-assigned identity with environment-scoped OIDC, `AcrPush` and `Reader` on the registry, `Container Apps Contributor` on this app only, and `Reader` on its hosting environment. Registry `Reader` permits Azure CLI metadata lookup; `AcrPush` alone covers only image operations.
 - Azure passwords, publish profiles, and registry credentials are **not needed** in GitHub Secrets. Non-secret identifiers are GitHub environment variables.
 
 Provisioning requires Azure CLI, GitHub CLI, Azure permissions to create resources/managed identities/role assignments, and repository admin access:

@@ -51,6 +51,7 @@ Invoke-Az identity create --resource-group $IdentityResourceGroup --name $identi
 $identity = Invoke-Az identity show --resource-group $IdentityResourceGroup --name $identityName --output json | ConvertFrom-Json
 Invoke-Az identity federated-credential create --resource-group $IdentityResourceGroup --identity-name $identityName --name github-demo --issuer https://token.actions.githubusercontent.com --subject "${subjectPrefix}:environment:demo" --audiences api://AzureADTokenExchange --output none
 Invoke-Az role assignment create --assignee-object-id $identity.principalId --assignee-principal-type ServicePrincipal --role AcrPush --scope $acr.id --output none
+Invoke-Az role assignment create --assignee-object-id $identity.principalId --assignee-principal-type ServicePrincipal --role Reader --scope $acr.id --output none
 Invoke-Az role assignment create --assignee-object-id $identity.principalId --assignee-principal-type ServicePrincipal --role 'Container Apps Contributor' --scope $app.id --output none
 Invoke-Az role assignment create --assignee-object-id $identity.principalId --assignee-principal-type ServicePrincipal --role Reader --scope $containerEnvironment.id --output none
 
