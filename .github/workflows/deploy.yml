@@ -31,7 +31,7 @@ jobs:
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "storefront:$GITHUB_SHA" .
           docker run -d --name storefront-test -p 8080:8080 "storefront:$GITHUB_SHA"
           trap 'docker logs storefront-test; docker rm -f storefront-test' EXIT
-          curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/health
+          curl --fail --max-time 5 --retry 10 --retry-all-errors --retry-delay 2 http://localhost:8080/health
           curl --fail http://localhost:8080/ | grep -q 'Form &amp;\|Form & Field'
           curl --fail -I http://localhost:8080/store.mjs | grep -qi 'content-type: text/javascript'
           curl --fail http://localhost:8080/version.txt | grep -q "$GITHUB_SHA"
