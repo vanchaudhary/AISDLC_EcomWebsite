@@ -73,8 +73,8 @@ jobs:
         run: |
           set -euo pipefail
           docker load -i "$RUNNER_TEMP/storefront.tar"
-          az acr login --name "$ACR_NAME"
-          registry=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
+          az acr login --name "$ACR_NAME" --resource-group "$RESOURCE_GROUP"
+          registry=$(az acr show --name "$ACR_NAME" --resource-group "$RESOURCE_GROUP" --query loginServer -o tsv)
           image="$registry/storefront:$GITHUB_SHA"
           docker tag "storefront:$GITHUB_SHA" "$image"
           docker push "$image"
